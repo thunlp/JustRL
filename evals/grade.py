@@ -20,7 +20,6 @@ A: CORRECT
 B: INCORRECT
 C: INVALID
 Just return the letters "A", "B", or "C", with no text around it.
-Here is your task. Simply reply with either CORRECT, INCORRECT, or INVALID. Don't apologize or correct yourself if there was a mistake; we are just trying to grade the answer.
 <Original Question Begin>:
 {question}
 <Original Question End>
@@ -88,6 +87,7 @@ def process_jsonl_file(file_name):
             gt = data["answer"]
             response = data["response"]
             results[id]["gt"] = gt
+            results[id]["question"] = data.get("question") or data.get("prompt", "")
             results[id]["responses"].append(response)
     return results
 
